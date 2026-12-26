@@ -35,7 +35,7 @@ namespace ArenaSurvival.Player
         // Храним время последнего импульса для каждого Rigidbody.
         // Это защищает объект от множества импульсов подряд,
         // пока Player остаётся с ним в контакте.
-        private readonly Dictionary<int, float>
+        private readonly Dictionary<EntityId, float>
             lastPushTimeByBody = new();
 
         private void Awake()
@@ -82,8 +82,8 @@ namespace ArenaSurvival.Player
                 return;
             }
 
-            int bodyId =
-                hitBody.GetInstanceID();
+            EntityId bodyId =
+                hitBody.GetEntityId();
 
             if (lastPushTimeByBody.TryGetValue(
                     bodyId,
