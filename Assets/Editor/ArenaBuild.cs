@@ -5,9 +5,10 @@ using UnityEngine;
 
 public static class ArenaBuild
 {
+    [MenuItem("Tools/Arena Build/Build Windows x64")]
     public static void BuildWindows()
     {
-        string outDir = "D:/Projects/ArenaBuild";
+        string outDir = "Build";
         Directory.CreateDirectory(outDir);
         BuildPlayerOptions options = new BuildPlayerOptions
         {
